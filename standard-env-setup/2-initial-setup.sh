@@ -28,6 +28,7 @@ sudo dnf install ansible -y
 pip install botocore boto3
 
 # IMPORTANT aws configure 
+# wait for user input here
 aws configure
 
 
