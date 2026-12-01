@@ -18,17 +18,10 @@
         regexp: 127.0.0.1
         replace: 0.0.0.0
     # - name: systemctl enable & start mongod service
-    # - name: systemctl start mongod service
     - name: enable and start mongod
       ansible.builtin.service:
         name: mongod
         state: started
         enabled: yes
-    # - name: systemctl restart mongod service
-    # - name: restart mongod
-    #   ansible.builtin.service:
-    #     name: mongod
-    #     state: restarted
-
 
   

@@ -1,5 +1,7 @@
 #!/bin/bash
 
+# curl -fsSL 'https://raw.githubusercontent.com/praneet1038/88s-mynotes/refs/heads/ansible-roboshop/standard-env-setup/1-run-rheldev-container-on-windows.sh' | bash
+
 # start docker desktop
 docker desktop start
 

@@ -47,6 +47,16 @@
         state: started
         enabled: yes
     # install mongo shell client to connect to mongodb server
+    - name: copy repo file to vim /etc/yum.repos.d/mongo.repo
+      ansible.builtin.copy:
+        src: mongo.repo
+        dest: /etc/yum.repos.d/mongo.repo
+    # - name: dnf install mongodb-org
+    - name: install mongodb
+      ansible.builtin.dnf:
+        name: mongodb-org
+        state: latest
+
     # load the catalogue schema to mongodb server
     # check if database(catalogue) is already created or not, if not then load the schema to mongodb server
     

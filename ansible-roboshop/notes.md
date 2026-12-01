@@ -30,6 +30,14 @@ roboshop.yaml
 mongodb.yaml
 `ansible-playbook -i inventory.ini mongodb.yaml`
 
+# verify mongodb installation from ansible ec2 instance
+# curl healthcheck 
+curl http://mongodb-dev.jirawiser.online:8080/health
+
+
+
+
+
 ### output
 ![alt text](image.png)
 
