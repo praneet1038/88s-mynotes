@@ -61,8 +61,8 @@
         state: latest
 
     # check if database(catalogue) is already created or not, if not then load the schema to mongodb server
-    - name: check catalogue database in mongodb host
-      ansible.builtin.command: mongosh --host "{{ MONGODB-HOST }}" --quiet --eval 'db.getMongo().getDBNames().indexOf("catalogue")'
+    - name: check catalogue database in mongodb
+      ansible.builtin.command: mongosh --host "{{ MONGODB_HOST }}" --quiet --eval 'db.getMongo().getDBNames().indexOf("catalogue")'
       register: catalogue_output
 
     # print catalogue output
