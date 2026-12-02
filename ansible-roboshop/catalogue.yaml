@@ -33,7 +33,10 @@
         remote_src: yes
 
     # install dependencies
-    
+    - name: Install packages based on package.json.
+      community.general.npm:
+        path: /app
+
     # setup systemctl catalogue service
     - name: copy catalogue.service file to /etc/systemd/system/catalogue.service
       ansible.builtin.copy:
@@ -46,7 +49,17 @@
         name: catalogue
         state: started
         enabled: yes
-    # install mongo shell client to connect to mongodb server
+    # install mongo client to connect to mongodb server
+    - name: copy repo file to vim /etc/yum.repos.d/mongo.repo
+      ansible.builtin.copy:
+        src: mongo.repo
+        dest: /etc/yum.repos.d/mongo.repo
+    # - name: dnf install mongodb-client
+    - name: install mongodb-mongosh
+      ansible.builtin.dnf:
+        name: mongodb-mongosh
+        state: latest
+
     # load the catalogue schema to mongodb server
     # check if database(catalogue) is already created or not, if not then load the schema to mongodb server
     

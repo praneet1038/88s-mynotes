@@ -1,0 +1,15 @@
+- name: mysql module
+  hosts: mysql
+  become: yes
+  tasks:
+    # - name: dnf install mysql
+    - name: install mysql
+      ansible.builtin.dnf:
+        name: mysql
+        state: latest
+    # - name: systemctl start mysqld service
+    - name: enable and start mysqld
+      ansible.builtin.service:
+        name: mysqld
+        state: started
+        enabled: yes
