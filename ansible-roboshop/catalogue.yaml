@@ -68,7 +68,7 @@
     # print catalogue output
     - name: print output
       ansible.builtin.debug: 
-        msg: "{{ catalogue_output }}"
+        msg: "{{ catalogue_output.stdout }}"
 
     # load the catalogue schema to mongodb server
     # - name: load catalogue schema to mongodb
