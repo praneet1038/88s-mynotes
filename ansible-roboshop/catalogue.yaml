@@ -72,7 +72,7 @@
 
     # load the catalogue schema to mongodb server
     - name: load catalogue schema to mongodb
-      ansible.builtin.command: mongosh --host "{{ MONGODB-HOST }}" </app/db/master-data.js
+      ansible.builtin.command: mongosh --host "{{ MONGODB_HOST }}" </app/db/master-data.js
       when: 
         catalogue_output.stdout == "-1"
 
