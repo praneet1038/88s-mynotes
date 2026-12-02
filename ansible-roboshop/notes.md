@@ -30,13 +30,10 @@ roboshop.yaml
 mongodb.yaml
 `ansible-playbook -i inventory.ini mongodb.yaml`
 
-# verify mongodb installation from ansible ec2 instance
-# curl healthcheck 
-curl http://mongodb-dev.jirawiser.online:8080/health
-
-
-
-
+### verify mongodb installation from ansible ec2 instance
+systemctl status mongodb-org
+### check whether mongodb is listening on port 27017
+netstat -lntp | grep ':27017'
 
 ### output
 ![alt text](image.png)
@@ -45,6 +42,13 @@ curl http://mongodb-dev.jirawiser.online:8080/health
 catalgoue.yaml
 
 ![alt text](image-2.png)
+
+### verify catalogue installation from ansible ec2 instance
+dnf list installed nodejs
+systemctl status catalogue
+
+# curl healthcheck 
+curl http://catalogue-dev.jirawiser.online:8080/health
 
 
 ## error when aws nameservers weren't updated in the domain. Update nameservers to fix the following error.  
