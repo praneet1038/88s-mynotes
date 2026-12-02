@@ -48,11 +48,11 @@
         - item.item != "frontend"
         - action == "create"
     
-    - name: Add public IP A records and wait until the changes have been replicated
+    - name: Add Frontend (public IP) A records and wait until the changes have been replicated
       amazon.aws.route53:
         state: present
         zone: "{{ domain }}"
-        record: "{{ item.item }}-{{ env }}.{{ domain }}"
+        record: "roboshop-{{ env }}.{{ domain }}"
         type: A
         ttl: 1
         value: "{{ item.instances[0].public_ip_address }}"
