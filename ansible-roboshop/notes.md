@@ -47,7 +47,13 @@ catalgoue.yaml
 dnf list installed nodejs
 systemctl status catalogue
 
-# curl healthcheck 
+### check whether nodejs is listening on port 8080
+netstat -lntp
+### curl healthcheck locally; expected output - app: OK, mongod: OK
+curl http://localhost:8080/health
+
+
+### curl healthcheck from ansible ec2 instance; expected output - app: OK, mongod: OK
 curl http://catalogue-dev.jirawiser.online:8080/health
 
 
