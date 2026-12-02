@@ -15,9 +15,10 @@
     - name: add roboshop user
       ansible.builtin.user:
         name: roboshop
-        comment: roboshop system user
-        shell: /sbin/nologin
+        system: true
         home: /app
+        shell: /sbin/nologin
+        comment: roboshop system user
           
     # create app directory
     - name: create app directory
@@ -71,10 +72,10 @@
         msg: "{{ catalogue_output.stdout }}"
 
     # load the catalogue schema to mongodb server
-    - name: load catalogue schema to mongodb
+    - name: load products to catalogue db in mongodb
       ansible.builtin.command: mongosh --host "{{ MONGODB_HOST }}" </app/db/master-data.js
       when: 
-        catalogue_output.stdout | int < 0
+        catalogue_output.stdout | int < 0 
 
     
    
