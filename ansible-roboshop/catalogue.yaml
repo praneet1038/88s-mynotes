@@ -25,8 +25,8 @@
         path: /app
         state: directory
 
-    # - name: download a remote file and unarchive a file
-    - name: Unarchive a file that needs to be downloaded (added in 2.0)
+    # - name: download a remote file and unarchive a file or get_url
+    - name: Download and Unarchive a file that needs to be downloaded (added in 2.0)
       ansible.builtin.unarchive:
         src: https://roboshop-artifacts.s3.amazonaws.com/catalogue-v3.zip
         dest: /app
@@ -60,8 +60,21 @@
         name: mongodb-mongosh
         state: latest
 
-    # load the catalogue schema to mongodb server
     # check if database(catalogue) is already created or not, if not then load the schema to mongodb server
+    - name: check catalogue database in mongodb host
+      ansible.builtin.command: mongosh --host "{{ MONGODB-HOST }}" --quiet --eval 'db.getMongo().getDBNames().indexOf("catalogue")'
+      register: catalogue_output
+
+    # print catalogue output
+    - name: print output
+      ansible.builtin.debug: 
+        msg: "{{ catalogue_output }}"
+
+    # load the catalogue schema to mongodb server
+    # - name: load catalogue schema to mongodb
+    #   ansible.builtin.command: mongosh --host "{{ MONGODB-HOST }}" </app/db/master-data.js
+    #   when: 
+
     
    
 

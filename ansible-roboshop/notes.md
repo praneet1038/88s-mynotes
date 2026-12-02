@@ -31,6 +31,10 @@ mongodb.yaml
 `ansible-playbook -i inventory.ini mongodb.yaml`
 
 ### verify mongodb installation from ansible ec2 instance
+#### connect to local mongodb host on default port 
+`mongosh`  
+OR
+`mongosh "mongodb://localhost:27017" `
 systemctl status mongodb-org
 ### check whether mongodb is listening on port 27017
 netstat -lntp | grep ':27017'
