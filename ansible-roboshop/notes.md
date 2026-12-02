@@ -25,6 +25,11 @@ roboshop.yaml
 ![alt text](image-4.png)
 ![alt text](image-3.png)
 
+### Execute playbook interactively with --step (step mode)
+ansible-playbook playbook.yml --step
+### Execute playbook at a specific task (start at task )
+ansible-playbook playbook.yml --start-at-task="check catalogue database in mongodbcheck catalogue database in mongodb"
+
 
 ### install mongodb
 mongodb.yaml
