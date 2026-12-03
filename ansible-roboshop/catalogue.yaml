@@ -48,8 +48,8 @@
     community.general.npm:
       path: /app
 
-  - name: copy catalogue service
-    ansible.builtin.copy:
+  - name: template catalogue.service file /etc/systemd/system/catalogue.service 
+    ansible.builtin.template:
       src: catalogue.service
       dest: /etc/systemd/system/catalogue.service
 
