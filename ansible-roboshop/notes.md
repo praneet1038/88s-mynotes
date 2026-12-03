@@ -41,6 +41,9 @@ mongodb.yaml
 OR
 `mongosh "mongodb://localhost:27017" `
 systemctl status mongodb-org
+### check whether mongodb is reachable on default port 
+telnet mongodb-dev.jirawiser.online 27017
+
 ### check whether mongodb is listening on port 27017
 netstat -lntp | grep ':27017'
 
@@ -64,6 +67,12 @@ curl http://localhost:8080/health
 
 ### curl healthcheck from ansible ec2 instance; expected output - app: OK, mongod: OK
 curl http://catalogue-dev.jirawiser.online:8080/health
+
+### deploy redis
+redis.yaml
+### check whether edis is reachable on default port 
+telnet redis-dev.jirawiser.online 6379
+
 
 
 ## error when aws nameservers weren't updated in the domain. Update nameservers to fix the following error.  
