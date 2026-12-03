@@ -33,6 +33,9 @@
         remote_src: yes
 
     # install dependencies
+    - name: install dependencies
+      community.general.npm:
+        path: /app
     
     # setup systemctl user service
     - name: copy user.service file to /etc/systemd/system/user.service

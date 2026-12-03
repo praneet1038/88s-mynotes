@@ -33,6 +33,9 @@
         remote_src: yes
 
     # install dependencies
+    - name: install dependencies
+      community.general.npm:
+        path: /app
     
     # setup systemctl cart service
     - name: copy cart.service file to /etc/systemd/system/cart.service
