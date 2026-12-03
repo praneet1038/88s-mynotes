@@ -5,7 +5,7 @@
     # - name: dnf install mysql
     - name: install mysql
       ansible.builtin.dnf:
-        name: mysql
+        name: mysql-server
         state: latest
     # - name: systemctl start mysqld service
     - name: enable and start mysqld
