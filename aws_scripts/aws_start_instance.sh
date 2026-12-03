@@ -17,7 +17,7 @@ aws ec2 start-instances \
   --instance-ids $(aws ec2 describe-instances \
     --filters \
       "Name=tag:Name,Values=$INSTANCE_TO_START" \
-      "Name=instance-state-name,Values=pending,running,stopping,stopped" \
+      "Name=instance-state-name,Values=pending,stopping,stopped" \
     --query 'Reservations[].Instances[].InstanceId' \
     --output text) \
   --dry-run
