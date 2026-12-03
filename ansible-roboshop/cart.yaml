@@ -42,6 +42,11 @@
       ansible.builtin.copy:
         src: cart.service
         dest: /etc/systemd/system/cart.service
+    
+    # systemctl daemon reload
+    - name: Just force systemd to reread configs (2.4 and above)
+      ansible.builtin.systemd_service:
+        daemon_reload: true
 
     # start and enable the cart service
     - name: enable cart
