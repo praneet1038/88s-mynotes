@@ -18,12 +18,22 @@
         comment: roboshop system user
         shell: /sbin/nologin
         home: /app
-          
+
+    - name: delete app directory
+      ansible.builtin.file:
+        path: /app
+        state: absent
+
     # create app directory
     - name: create app directory
       ansible.builtin.file:
         path: /app
         state: directory
+
+    - name: delete user zip file
+      ansible.builtin.file:
+        path: /tmp/user.zip
+        state: absent
 
     # - name: download a remote file and unarchive a file
     - name: Unarchive a file that needs to be downloaded (added in 2.0)
@@ -38,8 +48,8 @@
         path: /app
     
     # setup systemctl user service
-    - name: copy user.service file to /etc/systemd/system/user.service
-      ansible.builtin.copy:
+    - name: template user.service file to /etc/systemd/system/user.service
+      ansible.builtin.template:
         src: user.service
         dest: /etc/systemd/system/user.service
 
