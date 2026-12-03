@@ -1,0 +1,24 @@
+
+- name: user module
+  hosts: user
+  become: yes
+  tasks:
+    - name: install maven
+      ansible.builtin.dnf:
+        name: maven
+        state: present
+
+    # - name: add application user
+    - name: add roboshop user
+      ansible.builtin.user:
+        name: roboshop
+        comment: roboshop system user
+        shell: /sbin/nologin
+        home: /app
+    
+     # - name: download a remote file and unarchive a file
+    - name: Unarchive a shipping app that needs to be downloaded (added in 2.0)
+      ansible.builtin.unarchive:
+        src: https://roboshop-artifacts.s3.amazonaws.com/shipping-v3.zip
+        dest: /app
+        remote_src: yes
