@@ -31,6 +31,9 @@ pip install botocore boto3
 # wait for user input here
 aws configure </dev/tty
 
+cd source/88s-mynotes/ansible-roboshop/
+
+
 
 
 
