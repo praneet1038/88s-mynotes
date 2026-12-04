@@ -11,8 +11,8 @@
     - name: enable and start mysqld
       ansible.builtin.service:
         name: mysqld
-        state: l
+        state: restarted
         enabled: yes
     
     - name: set default password
-      ansible.builtin.command: mysql_secure_installation --set-root-pass RoboShop@1
+      ansible.builtin.command: mysql_secure_installation --set-root-pass RoboShop@1\
