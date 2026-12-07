@@ -11,17 +11,15 @@
         name: nginx
         state: present
     
-    # start and enable the nginx service
-    - name: enable nginx
-      ansible.builtin.service:
-        name: nginx
-        state: started
-        enabled: yes
-    
     - name: remove default content
       ansible.builtin.file:
         path: /usr/share/nginx/html/
         state: absent
+
+    - name: create directory default content
+      ansible.builtin.file:
+        path: /usr/share/nginx/html/
+        state: directory
 
     - name: delete frontend zip file
       ansible.builtin.file:
@@ -34,7 +32,6 @@
         src: https://roboshop-artifacts.s3.amazonaws.com/frontend-v3.zip
         dest: /usr/share/nginx/html
         remote_src: yes
-
     
     # setup systemctl frontend service
     - name: template frontend.service file to /etc/nginx/nginx.conf
@@ -42,6 +39,7 @@
         src: frontend.service
         dest: /etc/nginx/nginx.conf
     
+
     # systemctl daemon reload
     - name: Just force systemd to reread configs (2.4 and above)
       ansible.builtin.systemd_service:
