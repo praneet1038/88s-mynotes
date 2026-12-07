@@ -47,6 +47,7 @@
     - name: install dependencies
       ansible.builtin.pip:
         requirements: /app/requirements.txt
+        executable: pip3.9
     
     # setup systemctl payment service
     - name: template payment.service file to /etc/systemd/system/payment.service
