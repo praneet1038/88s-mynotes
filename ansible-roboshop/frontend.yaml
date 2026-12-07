@@ -34,9 +34,9 @@
         remote_src: yes
     
     # setup systemctl frontend service
-    - name: template frontend.service file to /etc/nginx/nginx.conf
+    - name: template nginx.conf file to /etc/nginx/nginx.conf
       ansible.builtin.template:
-        src: frontend.service
+        src: nginx.conf
         dest: /etc/nginx/nginx.conf
     
 
