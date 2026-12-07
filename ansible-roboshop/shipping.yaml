@@ -39,11 +39,13 @@
 
     - name: install dependencies
       ansible.builtin.command: mvn clean package 
-      chdir: /app
+      args:
+        chdir: /app
     
     - name: build
       ansible.builtin.command: mv target/shipping-1.0.jar shipping.jar 
-      chdir: /app
+      args:
+        chdir: /app
     
     # setup systemctl user service
     - name: template shipping.service file to /etc/systemd/system/shipping.service
