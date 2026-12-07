@@ -83,7 +83,6 @@
       - /app/db/schema.sql
       - /app/db/app-user.sql
       - /app/db/master-data.sql
-
       when: db_output.stdout  | int < 0
       
     
