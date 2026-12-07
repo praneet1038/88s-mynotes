@@ -57,48 +57,64 @@
     - name: Just force systemd to reread configs (2.4 and above)
       ansible.builtin.systemd_service:
         daemon_reload: true
-      
-    - name: check whether db exists
-      ansible.mysql.mysql_db: 
-        name:
-        - cities
-        state: absent
-        login_host: " {{MYSQL_HOST}} "
-        login_user: root
-        login_password: RoboShop@1
-      register: db_output
 
-    - name: print db output
-      ansible.builtin.debug:
-        msg: " {{db_output}} "
-       
-    - name: load schema, create app user and master data
-      ansible.mysql.mysql_db: 
+      
+    - name: import shipping data
+      community.mysql.mysql_db:
         state: import
-        name: db_1
-        encoding: latin1
-        target: " {{item}} "
-        login_host: " {{MYSQL_HOST}} "
+        name: all
+        login_host: "{{ MYSQL_HOST }}"
         login_user: root
         login_password: RoboShop@1
+        target: "{{ item }}"
       loop:
       - /app/db/schema.sql
-      - /app/db/app-user.sql
+      - /app/db/app-user.sql 
       - /app/db/master-data.sql
-      when: db_output.stdout  | int < 0
+      
+    # - name: check whether db exists
+    #   ansible.mysql.mysql_db: 
+    #     name:
+    #     - cities
+    #     state: absent
+    #     login_host: " {{MYSQL_HOST}} "
+    #     login_user: root
+    #     login_password: RoboShop@1
+    #   register: db_output
+
+    # - name: print db output
+    #   ansible.builtin.debug:
+    #     msg: " {{db_output}} "
+
+    
+       
+    # - name: load schema, create app user and master data
+    #   ansible.mysql.mysql_db: 
+    #     state: import
+    #     name: db_1
+    #     encoding: latin1
+    #     target: " {{item}} "
+    #     login_host: " {{MYSQL_HOST}} "
+    #     login_user: root
+    #     login_password: RoboShop@1
+    #   loop:
+    #   - /app/db/schema.sql
+    #   - /app/db/app-user.sql
+    #   - /app/db/master-data.sql
+    #   when: db_output.stdout  | int < 0
       
     
     # - name: create user
     #   ansible.builtin.shell: mysql -h <MYSQL-SERVER-IPADDRESS> -uroot -pRoboShop@1 < /app/db/app-user.sql 
     
-    - name: Create database user with name 'bob' and password '12345' with all database privileges
-      ansible.mysql.mysql_user:
-        state: present
-        login_host: " {{MYSQL_HOST}} "
-        name: root
-        password: RoboShop@1
-        priv: 
-          'cities.*': 'ALL,GRANT'
+    # - name: Create database user with name 'bob' and password '12345' with all database privileges
+    #   ansible.mysql.mysql_user:
+    #     state: present
+    #     login_host: " {{MYSQL_HOST}} "
+    #     name: root
+    #     password: RoboShop@1
+    #     priv: 
+    #       'cities.*': 'ALL,GRANT'
     
     # - name: load master data
     #   ansible.mysql.mysql_db: 
