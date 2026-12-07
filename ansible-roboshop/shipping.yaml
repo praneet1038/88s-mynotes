@@ -1,6 +1,6 @@
 
-- name: user module
-  hosts: user
+- name: shipping module
+  hosts: shipping
   become: yes
   tasks:
     - name: install maven and mysql
