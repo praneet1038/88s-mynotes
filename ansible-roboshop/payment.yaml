@@ -1,0 +1,72 @@
+- name: payment module
+  hosts: payment
+  become: yes
+  tasks:
+    
+    - name: install dependencies
+      ansible.builtin.dnf:
+        name: " {{item}} "
+        state: present
+      loop:
+      - python3 
+      - gcc 
+      - python3-devel 
+        
+    # - name: add application user
+    - name: add roboshop user
+      ansible.builtin.user:
+        name: roboshop
+        comment: roboshop system user
+        shell: /sbin/nologin
+        home: /app
+
+    - name: delete app directory
+      ansible.builtin.file:
+        path: /app
+        state: absent
+
+    # create app directory
+    - name: create app directory
+      ansible.builtin.file:
+        path: /app
+        state: directory
+
+    - name: delete payment zip file
+      ansible.builtin.file:
+        path: /tmp/payment.zip
+        state: absent
+
+    # - name: download a remote file and unarchive a file
+    - name: Unarchive a file that needs to be downloaded (added in 2.0)
+      ansible.builtin.unarchive:
+        src: https://roboshop-artifacts.s3.amazonaws.com/payment-v3.zip
+        dest: /app
+        remote_src: yes
+
+    # install dependencies
+    - name: install dependencies
+      ansible.builtin.pip:
+        requirements: /app/requirements.txt
+    
+    # setup systemctl payment service
+    - name: template payment.service file to /etc/systemd/system/payment.service
+      ansible.builtin.template:
+        src: payment.service
+        dest: /etc/systemd/system/payment.service
+
+    # systemctl daemon reload
+    - name: Just force systemd to reread configs (2.4 and above)
+      ansible.builtin.systemd_service:
+        daemon_reload: true
+
+    # start and enable the payment service
+    - name: enable payment
+      ansible.builtin.service:
+        name: payment
+        state: restarted
+        enabled: yes
+
+   
+
+
+  
