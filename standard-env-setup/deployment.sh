@@ -39,7 +39,7 @@ ansible-playbook -i inventory.ini cart.yaml
 ## 10 - Deploy mysql - run mysql playbook
 ansible-playbook -i inventory.ini mysql.yaml
 
-ansible-playbook -i inventory.ini mongodb.yaml catalogue.yaml redis.yaml user.yaml cart.yaml mysql.yaml
+ansible-playbook -i inventory.ini mongodb.yaml catalogue.yaml redis.yaml user.yaml cart.yaml mysql.yaml shipping.yaml rabbitmq.yaml payment.yaml frontend.yaml
 
 ## 11 - Deploy shipping app - run shipping playbook
 ansible-playbook -i inventory.ini shipping.yaml

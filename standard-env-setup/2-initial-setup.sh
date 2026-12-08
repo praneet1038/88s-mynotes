@@ -33,8 +33,6 @@ aws configure </dev/tty
 
 pwd
 
-cd source/88s-mynotes/ansible-roboshop/
-
 
 
 
