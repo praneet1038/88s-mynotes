@@ -10,7 +10,8 @@ curl -fsSL 'https://raw.githubusercontent.com/praneet1038/88s-mynotes/refs/heads
 
 # 2 - intial setup of ec2 instance, ansible installation, aws configure
 
-curl -fsSL 'https://raw.githubusercontent.com/praneet1038/88s-mynotes/refs/heads/main/standard-env-setup/2-initial-setup.sh' | bash
+curl -fsSL 'https://raw.githubusercontent.com/praneet1038/88s-mynotes/refs/heads/main/standard-env-setup/2-initial-setup.sh' | bash -s -- ansible-roboshop-roles # branch name
+
 
 
 # 3 - aws configure on ec2 instance
