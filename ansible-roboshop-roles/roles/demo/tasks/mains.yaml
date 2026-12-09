@@ -1,0 +1,4 @@
+- name: roles demo
+  ansible.builtin.debug:
+    msg: "Hi from roles"
+    
