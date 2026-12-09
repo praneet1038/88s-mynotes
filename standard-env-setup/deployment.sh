@@ -6,11 +6,14 @@ aws-ec2-run ansible
 
 # 1 - start rhel-dev container from windows
 
-curl -fsSL 'https://raw.githubusercontent.com/praneet1038/88s-mynotes/refs/heads/ansible-roboshop/standard-env-setup/1-run-rheldev-container-on-windows.sh' | bash
+curl -fsSL 'https://raw.githubusercontent.com/praneet1038/88s-mynotes/refs/heads/main/standard-env-setup/1-run-rheldev-container-on-windows.sh' | bash
 
 # 2 - intial setup of ec2 instance, ansible installation, aws configure
 
-curl -fsSL 'https://raw.githubusercontent.com/praneet1038/88s-mynotes/refs/heads/ansible-roboshop/standard-env-setup/2-initial-setup.sh' | bash
+curl -fsSL 'https://raw.githubusercontent.com/praneet1038/88s-mynotes/refs/heads/main/standard-env-setup/2-initial-setup.sh' | bash
+
+# change branch to roles repo
+curl -fsSL 'https://raw.githubusercontent.com/praneet1038/88s-mynotes/refs/heads/main/standard-env-setup/2-initial-setup.sh' | bash
 
 # 3 - aws configure on ec2 instance
 

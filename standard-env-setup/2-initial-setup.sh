@@ -16,12 +16,18 @@
 set -x 
 set -e
 
+if [ -z "${1:-}" ]; then
+  echo "Usage: $0 <branchname>" >&2
+  exit 1
+fi
+
+branchname="$1"
 
 mkdir -pv source # parents, verbose
 cd source
 sudo git clone https://github.com/praneet1038/88s-mynotes
-cd 88s-mynotes/ansible-roboshop
-sudo git switch ansible-roboshop
+cd "88s-mynotes/$branchname"
+sudo git switch "$branchname"
 
 sudo dnf install ansible -y
 # prereq python libraries to run ansible 
