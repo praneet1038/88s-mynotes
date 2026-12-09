@@ -12,8 +12,6 @@ curl -fsSL 'https://raw.githubusercontent.com/praneet1038/88s-mynotes/refs/heads
 
 curl -fsSL 'https://raw.githubusercontent.com/praneet1038/88s-mynotes/refs/heads/main/standard-env-setup/2-initial-setup.sh' | bash
 
-# change branch to roles repo
-curl -fsSL 'https://raw.githubusercontent.com/praneet1038/88s-mynotes/refs/heads/main/standard-env-setup/2-initial-setup.sh' | bash
 
 # 3 - aws configure on ec2 instance
 
