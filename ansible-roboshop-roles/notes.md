@@ -8,3 +8,8 @@ export ANSIBLE_CONFIG/
 
 ## Ansible roles dir structure
 
+
+## execute demo roles task
+`ansible-playbook main.yaml`
+
+
