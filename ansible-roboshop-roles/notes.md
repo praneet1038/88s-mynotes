@@ -4,5 +4,7 @@
 3. ~./.ansible.cfg (in home dir)
 4. /etc/ansble/ansible.cfg
 
+export ANSIBLE_CONFIG/
 
-## Ansible roles
+## Ansible roles dir structure
+
