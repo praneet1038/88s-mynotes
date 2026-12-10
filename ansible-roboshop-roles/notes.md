@@ -11,5 +11,5 @@ export ANSIBLE_CONFIG/
 
 ## execute demo roles task
 `ansible-playbook main.yaml`
-
+`ansible-playbook roboshop.yaml -e component=mongodb`
 
