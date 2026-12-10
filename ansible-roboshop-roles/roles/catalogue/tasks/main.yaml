@@ -7,3 +7,38 @@
   ansible.builtin.import_role:
     name: common
     tasks_from: node-setup.yaml
+
+- name: import system-setup role from common
+  ansible.builtin.import_role:
+    name: common
+    tasks_from: system-setup.yaml
+
+- name: copy mongo repo
+  ansible.builtin.copy:
+    src: mongo.repo
+    dest: /etc/yum.repos.d/mongo.repo
+
+- name: install mongodb client
+  ansible.builtin.dnf:
+    name: mongodb-mongosh
+    state: present
+
+- name: check products loaded
+  ansible.builtin.command: mongosh --host "{{ MONGODB_HOST }}" --quiet  --eval 'db.getMongo().getDBNames().indexOf("catalogue")'
+  register: catalogue_output
+
+- name: print the output
+  ansible.builtin.debug:
+    msg: "{{ catalogue_output }}"
+
+- name: load the products
+  ansible.builtin.shell: mongosh --host "{{ MONGODB_HOST }}" </app/db/master-data.js
+  when: catalogue_output.stdout  | int < 0
+
+- name: start catalogue
+  ansible.builtin.service:
+    name: catalogue
+    state: restarted
+    enabled: yes
+
+
