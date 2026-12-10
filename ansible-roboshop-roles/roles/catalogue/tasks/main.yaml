@@ -1,4 +1,4 @@
 - name: import app-setup role from common
   ansible.builtin.import_role:
-    name: app-setup
-    tasks_from: common
+    name: common
+    tasks_from: app-setup.yaml
