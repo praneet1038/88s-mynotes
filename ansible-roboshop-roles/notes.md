@@ -6,6 +6,9 @@
 
 export ANSIBLE_CONFIG/
 
+## create dns records before running ansible role playbooks
+` ansible-playbook -i localhost, ../ansible-roboshop/roboshop.yaml -e 'instances=["mongodb","catalogue"]'`
+
 ## Ansible roles dir structure
 
 
