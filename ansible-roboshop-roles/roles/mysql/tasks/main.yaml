@@ -1,0 +1,14 @@
+# - name: dnf install mysql
+- name: install mysql
+  ansible.builtin.dnf:
+    name: mysql-server
+    state: latest
+# - name: systemctl start mysqld service
+- name: enable and start mysqld
+  ansible.builtin.service:
+    name: mysqld
+    state: restarted
+    enabled: yes
+
+- name: set default password
+  ansible.builtin.command: mysql_secure_installation --set-root-pass RoboShop@1
