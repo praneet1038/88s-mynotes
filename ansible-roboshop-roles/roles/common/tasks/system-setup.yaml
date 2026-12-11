@@ -11,6 +11,6 @@
  # start and enable the user service
 - name: enable {{ component }}
   ansible.builtin.service:
-    name: {{ component }}
+    name: "{{ component }}"
     state: restarted
     enabled: yes
