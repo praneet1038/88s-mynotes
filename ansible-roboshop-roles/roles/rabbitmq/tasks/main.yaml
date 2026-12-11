@@ -1,0 +1,26 @@
+- name: copy repo file to vim /etc/yum.repos.d/rabbitmq.repo
+  ansible.builtin.copy:
+    src: rabbitmq.repo
+    dest: /etc/yum.repos.d/rabbitmq.repo
+# - name: dnf install rabbitmq-org
+- name: install rabbitmq
+  ansible.builtin.dnf:
+    name: rabbitmq-server
+
+# systemctl enable & start rabbitmq service
+- name: enable and start rabbitmq
+  ansible.builtin.service:
+    name: rabbitmq-server
+    state: restarted
+    enabled: yes
+
+# add user for the application
+- name: Add user to server and assign full access control on / vhost.
+  community.rabbitmq.rabbitmq_user:
+    user: roboshop 
+    password: roboshop123
+    vhost: /
+    configure_priv: .*
+    read_priv: .*
+    write_priv: .*
+    state: present
