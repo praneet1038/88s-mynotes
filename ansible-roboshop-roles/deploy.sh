@@ -10,4 +10,4 @@ for component in "${components[@]}"; do
     ansible-playbook roboshop.yaml -e component=$component
 done    
 
-curl -fsSL 'https://raw.githubusercontent.com/praneet1038/88s-mynotes/refs/heads/ansible-roboshop-roles/ansible-roboshop-roles/deploy.sh' | bash
+# curl -fsSL 'https://raw.githubusercontent.com/praneet1038/88s-mynotes/refs/heads/ansible-roboshop-roles/ansible-roboshop-roles/deploy.sh' | bash
