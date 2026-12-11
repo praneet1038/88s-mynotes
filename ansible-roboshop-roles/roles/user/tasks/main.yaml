@@ -1,0 +1,14 @@
+- name: app setup
+  ansible.builtin.import_role:
+  - name: common
+  - tasks_from: app_setup.yaml
+
+- name: import node-setup role from common
+  ansible.builtin.import_role:
+    name: common
+    tasks_from: node-setup.yaml
+
+- name: import system-setup role from common
+  ansible.builtin.import_role:
+    name: common
+    tasks_from: system-setup.yaml

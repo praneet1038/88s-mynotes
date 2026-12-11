@@ -7,3 +7,10 @@
 - name: Just force systemd to reread configs (2.4 and above)
   ansible.builtin.systemd_service:
     daemon_reload: true
+
+ # start and enable the user service
+- name: enable {{ component }}
+  ansible.builtin.service:
+    name: {{ component }}
+    state: restarted
+    enabled: yes
