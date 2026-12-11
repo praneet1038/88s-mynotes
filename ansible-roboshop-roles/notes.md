@@ -14,5 +14,17 @@ export ANSIBLE_CONFIG/
 
 ## execute demo roles task
 `ansible-playbook main.yaml`
-`ansible-playbook roboshop.yaml -e component=mongodb`
+```sh
+ansible-playbook roboshop.yaml -e component=mongodb
+ansible-playbook roboshop.yaml -e component=catalogue
+ansible-playbook roboshop.yaml -e component=redis
+ansible-playbook roboshop.yaml -e component=user
+ansible-playbook roboshop.yaml -e component=cart
+ansible-playbook roboshop.yaml -e component=mysql
+ansible-playbook roboshop.yaml -e component=shipping
+ansible-playbook roboshop.yaml -e component=rabbitmq
+ansible-playbook roboshop.yaml -e component=payment
+ansible-playbook roboshop.yaml -e component=frontend
+
+```
 
