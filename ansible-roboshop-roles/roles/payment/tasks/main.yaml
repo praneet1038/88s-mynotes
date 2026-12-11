@@ -1,0 +1,23 @@
+- name: install dependencies
+  ansible.builtin.dnf:
+    name: " {{item}} "
+    state: present
+  loop:
+  - python3 
+  - gcc 
+  - python3-devel 
+- name: import app-setup role from common
+  ansible.builtin.import_role:
+    name: common
+    tasks_from: app-setup.yaml
+# install dependencies
+- name: install dependencies
+  ansible.builtin.pip:
+    requirements: requirements.txt
+    executable: pip3.9
+  args:
+    chdir: /app
+- name: import system-setup role from common
+  ansible.builtin.import_role:
+    name: common
+    tasks_from: system-setup.yaml
