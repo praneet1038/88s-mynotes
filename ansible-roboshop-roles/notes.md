@@ -27,4 +27,19 @@ ansible-playbook roboshop.yaml -e component=payment
 ansible-playbook roboshop.yaml -e component=frontend
 
 ```
+## get verbose log for the executed command
 
+ansible-playbook -vv 
+
+## more detailed log of the executed commands
+ansible-playbook -vvv
+
+## import role vs include role
+
+`ansible-playbook import-vs-include.yaml`
+
+## tags applied to import_role vs include_role - tasks with specific tags will be executed
+`ansible-playbook roboshop.yaml -e component=payment -t deployment`
+
+import_role - tag is cascaded to sub tasks
+include_role - tag does not cascade to sub tasks
