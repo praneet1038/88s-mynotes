@@ -53,5 +53,7 @@ ansible-vault create vault.yaml
 ansible-vault view vault.yaml
 ansible-vault edit vault.yaml
 cat vault.yaml
+### ask password
+ansible-playbook roboshop.yaml -e component=mysql --ask-vault-password
 
 
