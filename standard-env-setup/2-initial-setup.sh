@@ -24,9 +24,6 @@ else
     branchname="$1"
 fi
 
-
-mkdir -pv source # parents, verbose
-cd source
 sudo git clone https://github.com/praneet1038/88s-mynotes
 
 sudo git switch "$branchname"
