@@ -48,4 +48,10 @@ include_role - tag does not cascade to sub tasks
 
 ansible-inventory -i frontend.aws-ec2.yaml --list
 
+## Vault
+ansible-vault create vault.yaml
+ansible-vault view vault.yaml
+ansible-vault edit vault.yaml
+cat vault.yaml
+
 
