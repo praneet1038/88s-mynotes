@@ -43,3 +43,9 @@ ansible-playbook -vvv
 
 import_role - tag is cascaded to sub tasks
 include_role - tag does not cascade to sub tasks
+
+## aws_ec2 dynamic inventory plugin - get inventory of aws resources/assets
+
+ansible-inventory -i frontend.aws-ec2.yaml --list
+
+
