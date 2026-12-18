@@ -56,4 +56,9 @@ cat vault.yaml
 ### ask password
 ansible-playbook roboshop.yaml -e component=mysql --ask-vault-password
 
+### create vault password file .mysql_vault_pass in ~/.ansible 
+touch ~/.ansible/.mysql_vault_pass 
+echo "password" > ~/.ansible/.mysql_vault_pass 
+
+
 
