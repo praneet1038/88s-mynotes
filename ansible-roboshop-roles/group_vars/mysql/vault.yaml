@@ -5,4 +5,4 @@
 # 6365303861663064320a326231613762313738373363666236653235323436343465313238353365
 # 35623232626366633238323665616563333131316636356665653935383061353135
 
-MYSQL_PASS = {{ lookup('amazon.aws.aws_ssm', '/roboshop/dev/mysql_password', region='us-east-1', decrypt=True ) }}
+MYSQL_PASS: "{{ lookup('amazon.aws.aws_ssm', '/roboshop/dev/mysql_password', region='us-east-1', decrypt=True ) }}"
