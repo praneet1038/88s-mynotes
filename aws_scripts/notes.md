@@ -13,3 +13,7 @@ Screenshot in the instructions repo -
 ![alt text](image-1.png)
 
 My account after running automation - 
+![alt text](image-2.png)
+
+After Terraform destroy
+![alt text](image-3.png)
