@@ -48,20 +48,31 @@ include_role - tag does not cascade to sub tasks
 
 ansible-inventory -i frontend.aws-ec2.yaml --list
 
+# 4 ways to configure credentials with vault.yaml
+
 ## Vault
 ansible-vault create vault.yaml
 ansible-vault view vault.yaml
 ansible-vault edit vault.yaml
 cat vault.yaml
-### ask password
+
+### 1. from prompt - ask vault password
 ansible-playbook roboshop.yaml -e component=mysql --ask-vault-password
 
-### create vault password file .mysql_vault_pass in ~/.ansible 
+### 2. store password in a file. 
+#### a. create vault password file .mysql_vault_pass in ~/.ansible 
 touch ~/.ansible/.mysql_vault_pass 
 echo "password" > ~/.ansible/.mysql_vault_pass 
+#### b. configure path to this file in ansible.cf
+vault_password_file = ~/.ansible/.mysql_vault_pass
 
-### create parameter in parameter store (systems manager)
+### 3. store securestring in aws parameter store
+### create secret parameter in parameter store (systems manager)
 ![alt text](image-1.png) 
+
+### 4. store in aws secret manager
+
+
 
 
 
