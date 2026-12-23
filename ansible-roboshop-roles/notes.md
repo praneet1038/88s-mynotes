@@ -66,11 +66,12 @@ echo "password" > ~/.ansible/.mysql_vault_pass
 #### b. configure path to this file in ansible.cf
 vault_password_file = ~/.ansible/.mysql_vault_pass
 
-### 3. store securestring in aws parameter store
+### 3. store password as securestring in aws parameter store
 ### create secret parameter in parameter store (systems manager)
 ![alt text](image-1.png) 
 
-### 4. store in aws secret manager
+### 4. store password in aws secret manager
+![alt text](image-2.png)
 
 
 
