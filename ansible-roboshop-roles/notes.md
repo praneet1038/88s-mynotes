@@ -73,6 +73,12 @@ vault_password_file = ~/.ansible/.mysql_vault_pass
 ### 4. store password in aws secret manager
 ![alt text](image-2.png)
 
+![alt text](image-3.png)
+
+## Parallel execution
+
+Self study - ansible-tower (gui), ansible-galaxy (optional)
+
 
 
 
