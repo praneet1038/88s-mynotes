@@ -79,6 +79,17 @@ vault_password_file = ~/.ansible/.mysql_vault_pass
 
 Self study - ansible-tower (gui), ansible-galaxy (optional)
 
+Create 17 15 frontend AWS ec2 instances
+Verify - check ec2 instance inventory with ansible-inventory command:
+`ansible-inventory -i frontend.aws-ec2.yaml --list`
+By default ansible connects to 5 servers called forks.  
+forks is configured in ansible.cfg
+
+serial: 5 (configured in roboshop.yaml playbook)
+Executes complete playbook on 5 servers at a time
+
+
+
 
 
 
