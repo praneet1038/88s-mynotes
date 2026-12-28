@@ -88,6 +88,21 @@ forks is configured in ansible.cfg
 serial: 5 (configured in roboshop.yaml playbook)
 Executes complete playbook on 5 servers at a time
 
+### connecting to a node from ansible based on private key
+##### manual ssh failed from ansible to connect to node server
+the key type should be RSA and not ED25519 because
+ [] ED is not FIPS COMPLIANT and FIPS mode has been enabled in OpenSSH. This is why OpenSSH couldn't identify presented key file as a valid key and skipped it to report that a valid key wasn't found
+ [] SSH ED25519 key was generated 
+ [] This key would have worked if FIPS mode was disabled and OpenSSH version > 7.0, Pubkeyacceptedalgorithm accepts ssh-ed25519, server ssd allows it
+ [] Best practice for AWS + RHEL + FIPS - Use RSA 4096
+ [] Troubleshooting - if ssh -i key user@host fails, ansible will fail  
+ [] create a user for ansible
+
+
+
+
+
+
 
 
 

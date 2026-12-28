@@ -74,6 +74,7 @@ redis.yaml
 telnet redis-dev.jirawiser.online 6379
 
 ### verify mysql installation, port 3306
+telnet mysql-dev.jirawiser.online 3306
 mysql 
 
 ## error when aws nameservers weren't updated in the domain. Update nameservers to fix the following error.  
