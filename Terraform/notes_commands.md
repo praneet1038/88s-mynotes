@@ -16,4 +16,17 @@ terraform apply
 terraform show - print workspace's entire state 
 ![alt text](image-2.png)
 
+terraform state list
+
 terraform destroy
+
+Syntax of conditions in Terraform 
+
+Syntax of variables in Terraform
+
+order of priority for to read variables
+1. command line
+2. terraform.tfvars
+3. env variable
+4. default variables
+
