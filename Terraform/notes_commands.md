@@ -8,13 +8,13 @@ Initialization creates a file named .terraform.lock.hcl which specifies the exac
 Validate if configuration is syntactically valid and internally consistent. Identifies errors in configuration.
 
 terraform plan
-![alt text](image-1.png)
+![alt text](images/image-1.png)
 terraform apply
 
-![alt text](image.png)
+![alt text](images/image.png)
 
 terraform show - print workspace's entire state 
-![alt text](image-2.png)
+![alt text](images/image-2.png)
 
 terraform state list
 
