@@ -1,0 +1,3 @@
+- name: Common main.yaml task
+  ansible.builtin.debug:
+    msg: Configuring {{ component }} This is from common main.yaml

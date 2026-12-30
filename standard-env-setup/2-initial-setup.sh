@@ -24,11 +24,8 @@ else
     branchname="$1"
 fi
 
-
-mkdir -pv source # parents, verbose
-cd source
 sudo git clone https://github.com/praneet1038/88s-mynotes
-cd "88s-mynotes/$branchname"
+
 sudo git switch "$branchname"
 
 sudo dnf install ansible -y
@@ -38,8 +35,7 @@ pip install botocore boto3
 # IMPORTANT aws configure 
 # wait for user input here
 aws configure </dev/tty
-
-pwd
+aws configure list
 
 
 

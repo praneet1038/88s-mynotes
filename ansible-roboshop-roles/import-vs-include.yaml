@@ -1,0 +1,5 @@
+- name: calling common import vs include role
+  hosts: local
+  connection: local
+  roles:
+    - import-include

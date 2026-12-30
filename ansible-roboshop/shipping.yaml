@@ -137,7 +137,7 @@
     #     login_password: RoboShop@1
  
     # start and enable the user service
-    - name: enable shipping
+    - name: start and enable shipping
       ansible.builtin.service:
         name: shipping
         state: restarted

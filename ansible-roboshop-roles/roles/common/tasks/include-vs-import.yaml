@@ -1,0 +1,9 @@
+- name: print message1
+  ansible.builtin.debug:
+    msg: "This is first 1st message"
+- name: print message2
+  ansible.builtin.debug:
+    msg: "This is second 2nd message"
+- name: print message3
+  ansible.builtin.debug:
+    msg: "This is third 3rd message"

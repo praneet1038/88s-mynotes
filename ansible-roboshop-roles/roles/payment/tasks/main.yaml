@@ -1,0 +1,19 @@
+- name: import app-setup role from common
+  ansible.builtin.import_role:
+    name: common
+    tasks_from: app-setup.yaml
+
+- name: install dependencies
+  ansible.builtin.import_roles:
+  - name: python-setup.yaml
+
+- name: import system-setup role from common
+  ansible.builtin.import_role:
+    name: common
+    tasks_from: system-setup.yaml
+
+- name: restart payment
+  ansible.builtin.service:
+   name: payment
+   enabled: yes
+   state: restarted
