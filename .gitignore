@@ -1,5 +1,5 @@
 .vscode/
-/Terraform/.terraform/
+.terraform/
 /Terraform/docs/
 *.tfstate
 *.tfstate.*
